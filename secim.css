@@ -1,0 +1,87 @@
+/* Seçim ekranları (harita, sofra). Sahibi: secim ajanı. Yalnız transform/opacity canlandırılır. Boylar secim.js'te hesaplanır. */
+#secim.isit{opacity:.01!important;transition:none!important}#secim.isit,#secim.isit *{pointer-events:none!important} /* yükleme perdesi altında ısıtma (secim.js isit) */
+#secim{--ink:#2b1540;--b:1;position:fixed;inset:0;z-index:30;display:none;overflow:hidden;touch-action:none;opacity:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#secim.gor{display:block}#secim.geldi{opacity:1;transition:opacity .22s}#secim.gidiyor{opacity:0;transition:opacity .28s}
+#secim svg{display:block;width:100%;height:100%;overflow:visible}#secim img{display:block;-webkit-user-drag:none;pointer-events:none}
+#secim button{appearance:none;-webkit-appearance:none;border:0;padding:0;margin:0;background:none;display:block;position:absolute;touch-action:none;cursor:pointer;outline:none;font-size:0}
+#secim .sc{position:absolute;inset:0;display:none}#secim .sc.gor{display:block}
+#secim .kapa{width:var(--kb);height:var(--kb);right:var(--kx);top:var(--ky);z-index:8;border-radius:50%}.kapa i{display:block;height:100%;transition:transform .12s ease-out}.kapa.bas i{transform:translateY(5%) scale(.93,.9)}.geldi .kapa{animation:sc-pat .45s cubic-bezier(.3,1.5,.5,1) .25s backwards}
+#secim button:focus-visible{filter:drop-shadow(0 0 5px #fff)}
+.kivil{position:absolute;z-index:20;pointer-events:none}
+@keyframes sc-pat{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+
+/* yavru resmi: soluk alır, göz kırpar */
+.yv{display:block;position:relative;width:100%;height:100%;transform-origin:50% 100%}.yv img{position:absolute;left:0;top:0;width:100%;height:100%}.yv .kr{opacity:0}.yv.kirpik .kr{opacity:1}.yv.kirpik img:not(.kr){opacity:0}
+
+/* ---------- harita: benekli kâğıt, dört küçük dünya ---------- */
+.kagit{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Ccircle cx='15' cy='15' r='5' fill='%23ffe3a1'/%3E%3C/svg%3E") 0 0/30px 30px,#fff3d2}
+.harita .iz{position:absolute;inset:0}
+.yer .cer{position:absolute;inset:0;box-sizing:border-box;border:calc(7px*var(--b)) solid var(--ink);border-radius:calc(74px*var(--b));background:#fff;padding:calc(11px*var(--b));box-shadow:0 calc(12px*var(--b)) 0 var(--ink)}
+.yer .cer:before{content:'';position:absolute;inset:0;border-radius:calc(66px*var(--b));background:#ffd52e;box-shadow:inset 0 calc(-9px*var(--b)) 0 #f5a614,inset 0 calc(5px*var(--b)) 0 #fff3a0;opacity:0;transition:opacity .2s}.yer.secili .cer:before{opacity:1}
+.yer .ic{position:relative;width:100%;height:100%;box-sizing:border-box;border:calc(6px*var(--b)) solid var(--ink);border-radius:calc(56px*var(--b));overflow:hidden;background:#7fd2fa;isolation:isolate}
+.dunya{position:absolute;left:50%;bottom:0;transform:translateX(-50%)}.dunya>svg{position:absolute;inset:0}.bt{position:absolute}
+.yer .cer,.yer .yuva{transition:transform .13s ease-out}.yer.bas .cer{transform:scale(.965,.95) translateY(2%)}.yer.bas .yuva{transform:translateY(5%) scale(1.03,.94)}
+.geldi .yer{animation:sc-kart .5s cubic-bezier(.3,1.4,.5,1) calc(var(--i)*.06s) backwards}@keyframes sc-kart{0%{transform:translateY(30px) scale(.72);opacity:0}100%{transform:none;opacity:1}}
+/* seçili yerde sofradaki üç yavru */
+.uclu{position:absolute;left:1.5%;bottom:0;width:62%;height:calc(var(--yb)*.80);display:flex;justify-content:center;align-items:flex-end;transform:translateY(112%);transition:transform .2s ease-in;pointer-events:none}
+.uclu .yv{flex:none;width:calc(var(--yb)*.57);height:calc(var(--yb)*.57);margin:0 calc(var(--yb)*-.055)}.uclu .yv:nth-child(2){width:calc(var(--yb)*.65);height:calc(var(--yb)*.65);z-index:1}
+.secili .uclu{transform:none;transition:transform .42s cubic-bezier(.3,1.6,.5,1) .16s}.secili .uclu .yv{animation:sc-nefes 1.5s ease-in-out infinite}.uclu .yv:nth-child(2){animation-delay:-.5s!important}.uclu .yv:nth-child(3){animation-delay:-1s!important}
+@keyframes sc-nefes{0%,100%{transform:none}50%{transform:scale(.98,1.05)}}
+/* yuva: arka, içindeki, ön */
+.yer .yuva{position:absolute;right:calc(var(--yb)*-.06);bottom:calc(var(--yb)*-.13);width:var(--yb);height:var(--yb)}
+.ytut{position:absolute;inset:0}.ytut .ya,.ytut .yo{position:absolute;left:0;bottom:0;width:100%!important;height:41.7%!important}
+.icinde{position:absolute;transform-origin:50% 88%}.ytut .icinde{left:21%;width:58%;bottom:13%;height:75%}.ytut .icinde .yum{height:100%}
+.yuva.cikti .icinde{left:10%;width:80%;bottom:13%;height:80%}.yuva.cikti .yv{height:100%;top:-9%}.yuva.cikti .yarim{position:absolute;left:19%;width:62%!important;height:auto!important;bottom:-11%}
+.secili .sofrada .yv{opacity:0} /* o yavru zaten önde, üçlünün içinde */
+.geldi .yuva .yum{animation:sc-yum 3.6s ease-in-out infinite;transform-origin:50% 92%}.geldi .yuva.catlak .yum{animation-duration:2.1s}.y-kumsal .yum,.bek:nth-of-type(2) .yum{animation-delay:-.9s!important}.y-kar .yum,.bek:nth-of-type(3) .yum{animation-delay:-1.8s!important}.y-gece .yum,.bek:nth-of-type(4) .yum{animation-delay:-2.7s!important}
+@keyframes sc-yum{0%,62%,100%{transform:none}68%{transform:rotate(-7deg)}76%{transform:rotate(6deg)}84%{transform:rotate(-4deg)}92%{transform:rotate(2deg)}}
+.bak{animation:sc-bak 3.4s ease-in-out infinite}@keyframes sc-bak{0%,24%{transform:none}32%,54%{transform:translate(4px,-3px)}64%,88%{transform:translate(-4px,1px)}100%{transform:none}}
+.geldi .yuva.cikti .yv{animation:sc-nefes 1.7s ease-in-out infinite}
+/* sahnelerin küçük canlılıkları */
+.geldi .sal{animation:sc-sal 4s ease-in-out infinite}.geldi .sal2{animation:sc-sal2 2.6s ease-in-out infinite}.geldi .salin{animation:sc-sal 5s ease-in-out infinite}
+@keyframes sc-sal{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.8deg)}}@keyframes sc-sal2{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.geldi .suz{animation:sc-suz 9s ease-in-out infinite}@keyframes sc-suz{0%,100%{transform:translateX(-6%)}50%{transform:translateX(18%)}}
+.geldi .don{animation:sc-don 16s linear infinite}@keyframes sc-don{to{transform:rotate(360deg)}}
+.geldi .dalga{animation:sc-dalga 4.4s ease-in-out infinite}@keyframes sc-dalga{0%,100%{transform:translateX(-1.6%)}50%{transform:translate(1.6%,-5%)}}
+.geldi .yunus{animation:sc-yunus 4.6s ease-in-out infinite}@keyframes sc-yunus{0%,8%{transform:translate(-26%,78%) rotate(-34deg)}40%{transform:translate(0,-4%) rotate(0)}52%{transform:translate(6%,-2%) rotate(6deg)}86%,100%{transform:translate(30%,82%) rotate(42deg)}}
+.geldi .kar1{animation:sc-kar 4.4s linear infinite}@keyframes sc-kar{0%{transform:translate(0,-26%);opacity:0}18%,78%{opacity:1}100%{transform:translate(-3%,30%);opacity:0}}
+.geldi .parla{animation:sc-parla 3s ease-in-out infinite}@keyframes sc-parla{0%,100%{transform:scale(.88);opacity:.6}50%{transform:scale(1.12);opacity:1}}
+/* yumuşak ışıklar hazır resimdir (secim/isik.py): CSS radial-gradient ilk boyamada ekran kartında derleme ister, harita yarım saniye donardı */
+.pb,.tk,.ay,.top3{background:url(resim/isik_pembe.png) 0 0/100% 100% no-repeat}.tk{background-image:url(resim/isik_turkuaz.png)}.ay{background-image:url(resim/isik_ay.png)}
+.geldi .duman{animation:sc-duman 3.6s ease-out infinite}@keyframes sc-duman{0%{transform:translateY(30%) scale(.5);opacity:0}30%{opacity:.95}100%{transform:translate(8%,-45%) scale(1.15);opacity:0}}
+.top3{background-image:url(resim/isik_top.png)}.geldi .top3{animation:sc-top 3.8s ease-in-out infinite}@keyframes sc-top{0%,100%{transform:translate(0,30%)}50%{transform:translate(35%,-60%)}}
+.geldi .goz{animation:sc-goz 2.8s ease-in-out infinite}@keyframes sc-goz{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ---------- sofra: çayırda piknik ---------- */
+.sofra{background:linear-gradient(#6fcaf8,#d9f3ff 62%)}
+.gokyuzu{position:absolute;left:0;right:0;top:0;height:40%;pointer-events:none}.gokyuzu .bl{opacity:.72}
+.tepe{position:absolute;left:-14%;right:-14%;bottom:-20%;box-sizing:border-box;pointer-events:none}
+.t1{top:var(--c1);left:-30%;right:22%;border-radius:50% 50% 0 0/18% 18% 0 0;background:#a9e6b6}
+.t2{top:var(--c2);border-radius:50% 50% 0 0/7% 7% 0 0;background:#79d763;border-top:calc(7px*var(--b)) solid var(--ink);box-shadow:inset 0 calc(12px*var(--b)) 0 #a6ec7e}
+.t3{top:var(--c3);left:-30%;right:-8%;border-radius:50% 50% 0 0/9% 9% 0 0;background:#54bf50}
+.cicek{position:absolute;left:0;right:0;top:var(--ct);height:var(--ch);pointer-events:none}.cicek div{position:absolute;margin-left:calc(-27px*var(--b));transform-origin:50% 100%}.geldi .cicek div{animation:sc-sal2 3.4s ease-in-out infinite}.cicek div:nth-child(2n){animation-delay:-1.6s!important}
+.bek .ytut,.bek .isik{transition:transform .13s ease-out}.bek.bas .ytut{transform:translateY(4%) scale(1.03,.94)}
+.bek .kes{position:absolute;left:-20%;right:-20%;top:-60%;bottom:0;clip-path:polygon(0 0,100% 0,100% 84%,82% 90%,66% 93%,50% 94%,34% 93%,18% 90%,0 84%);pointer-events:none} /* yuvaya inen yavru yuvanın altından taşmaz */
+.bek .icinde{left:20.700%;width:58.600%;bottom:9.4%;height:52.5%}.bek.yumurtali .icinde{left:30.700%;width:38.600%;bottom:9.4%;height:45.6%}
+.bek .yv{height:auto;aspect-ratio:1;position:absolute;left:0;bottom:-4%}
+.geldi .bek:not(.yumurtali) .yv{animation:sc-davet 2.6s ease-in-out infinite}.geldi .bek:nth-of-type(2n) .yv{animation-delay:-1.3s!important}
+@keyframes sc-davet{0%,52%,100%{transform:none}60%{transform:translateY(2%) scale(1.05,.94)}70%{transform:translateY(-3%) scale(.95,1.09)}80%{transform:translateY(1%) scale(1.04,.96)}88%{transform:none}}
+.sec .bek:not(.yumurtali) .yv{animation-duration:1.1s!important}
+.geldi .bek .yum{animation:sc-yum 4.6s ease-in-out infinite;transform-origin:50% 92%}
+.bek .rz{position:absolute;right:-1%;bottom:-3%;width:41%;height:42%}
+.isik{position:absolute;inset:-30% -30% -20%;opacity:0;pointer-events:none;display:flex;align-items:center;justify-content:center}#secim .isik img{width:93.75%;height:100%}.yeni .isik{opacity:.95}.geldi .yeni .isik img{animation:sc-don 14s linear infinite}
+.geldi .bek{animation:sc-kart .45s cubic-bezier(.3,1.4,.5,1) calc(var(--i)*.06s) backwards}.geldi .otur{animation:sc-otur .5s cubic-bezier(.3,1.4,.5,1) calc(.12s + var(--i)*.07s) backwards}@keyframes sc-otur{0%{transform:translateY(60%);opacity:0}100%{transform:none;opacity:1}}
+.otur .sand{position:absolute;left:0;bottom:-6%;width:100%!important;height:106%!important;transition:transform .2s}
+.otur .kap{position:absolute;left:-8%;right:-8%;top:-30%;bottom:0;overflow:hidden;pointer-events:none}.otur .icinde{left:12.5%;width:75%;bottom:-3%;aspect-ratio:1;height:auto}
+.geldi .otur .icinde .yv img{will-change:auto}.otur .kap{transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
+.otur.bas .kap{transform:translateY(3%) scale(1.02,.96)}
+.kalkik .sand path:first-child{fill:#fff3a0}.kalkik .icinde{animation:sc-kalk .8s ease-in-out infinite}@keyframes sc-kalk{0%,100%{transform:translateY(0) scale(1.03,.97)}50%{transform:translateY(-2.5%) scale(.98,1.06)}}
+.masa{position:absolute;left:-20px;right:-20px;bottom:0;pointer-events:none}
+.masa .ustu{position:absolute;left:0;right:0;top:0;height:var(--ustu);background:repeating-linear-gradient(90deg,rgba(255,98,122,.5) 0 calc(44px*var(--b)),transparent 0 calc(88px*var(--b))),repeating-linear-gradient(rgba(255,98,122,.5) 0 calc(22px*var(--b)),transparent 0 calc(44px*var(--b))),#fff6ea;border-top:calc(8px*var(--b)) solid var(--ink)}
+.masa .onu{position:absolute;left:0;right:0;top:var(--ustu);bottom:-10px;border-top:calc(6px*var(--b)) solid var(--ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='64' viewBox='0 0 64 32'%3E%3Ccircle cx='32' cy='0' r='29.4' fill='%23fff' stroke='%232b1540' stroke-width='5.4'/%3E%3C/svg%3E") 0 0/calc(64px*var(--b)) calc(32px*var(--b)) repeat-x,linear-gradient(rgba(43,21,64,.16),transparent 60px),#f4587a}
+.tb{position:absolute;aspect-ratio:2;pointer-events:none}
+/* sürüklenen yavru: yuvarlak madalyon, parmağın biraz üstünde */
+.tasi{position:absolute;left:0;top:0;z-index:10;pointer-events:none;display:none;will-change:transform}.tasi.var{display:block}
+.tic{position:absolute;left:-50%;top:-82%;width:100%;height:100%;box-sizing:border-box;border-radius:50%;overflow:hidden;border:calc(7px*var(--b)) solid var(--ink);background:url(resim/isik_madalyon.png) 0 0/100% 100%;transform-origin:50% 90%}.tic .yv{position:absolute;left:6%;top:10%;width:88%;height:88%}
+.bos .icinde{opacity:0}.suruyor .otur:not(.bos) .sand{transform:scale(1.03)}.hedef .sand path:first-child{fill:#fff3a0}.otur.hedef .kap{transform:translateY(16%) scale(.92)}.bek.hedef .ytut{transform:scale(1.1)}
+@media (prefers-reduced-motion:reduce){#secim .don,#secim .suz,#secim .kar1,#secim .yunus{animation:none}}
