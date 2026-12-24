@@ -3,7 +3,7 @@
    Eski önbellekleri silerken YALNIZ 'feza-meyve-' ile başlayanları siler (aynı sitedeki diğer oyunlara dokunmaz). */
 'use strict';
 const PREFIX = 'feza-meyve-';
-const CACHE = PREFIX + 'v36b6128290';
+const CACHE = PREFIX + 'vd1d88f8b96';
 const DOSYALAR = [
   './',
   'index.html',
